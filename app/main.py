@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
+from .lifespan import life_span
 
 from api.router import api_router
 
@@ -7,6 +8,7 @@ app=FastAPI(
     version="1.0.1",
     title="fast API tutorial",
     description="this is a description",
+    lifespan=life_span
 )
 
 @app.get("/",response_class=HTMLResponse)
